@@ -1,0 +1,9 @@
+{
+  "name": "af-creation/quote-mailer",
+  "description": "SMTP email delivery for the AF Creation quote form",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "phpmailer/phpmailer": "^7.4"
+  }
+}
