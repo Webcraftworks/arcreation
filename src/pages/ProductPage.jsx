@@ -35,49 +35,53 @@ export default function ProductPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-white text-[#102D4F]">
+      <section className="inner-banner relative isolate overflow-hidden bg-[#0C2745] text-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#079E96]/30 via-[#079E96]/18 to-[#079E96]/0"
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#079E96]/20 blur-3xl"
         />
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#62D4CC]/10 blur-3xl"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#718096]"
+            className="flex flex-wrap items-center gap-2 text-sm font-medium text-white/60"
           >
-            <Link to="/" className="transition-colors hover:text-[#078F88]">
+            <Link to="/" className="transition-colors hover:text-[#62D4CC]">
               Home
             </Link>
             <ChevronRight size={14} aria-hidden="true" />
             <Link
               to="/products"
-              className="transition-colors hover:text-[#078F88]"
+              className="transition-colors hover:text-[#62D4CC]"
             >
               Products
             </Link>
             <ChevronRight size={14} aria-hidden="true" />
-            <span className="text-[#102D4F]" aria-current="page">
+            <span className="text-white" aria-current="page">
               {category.title}
             </span>
           </nav>
 
-          <div className="mt-7 grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div className="max-w-[620px]">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#62D4CC]">
                 <span className="h-2 w-2 rounded-full bg-[#079E96]" />
                 AF Creation Products
               </p>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-[#102D4F] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl xl:text-5xl">
                 {category.title}
               </h1>
-              <p className="mt-5 text-base leading-7 text-[#52647A] sm:text-lg sm:leading-8">
+              <p className="mt-4 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
                 {category.description}
               </p>
 
-              <ul className="mt-6 grid gap-3 text-sm font-medium text-[#344A63] sm:grid-cols-2">
+              <ul className="mt-5 flex flex-col gap-3 text-sm font-medium text-white/90 sm:flex-row sm:gap-8">
                 {["Branding options", "Corporate & bulk orders"].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D9F3F0] text-[#078F88]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#079E96]/25 text-[#62D4CC]">
                       <Check size={14} strokeWidth={2.5} aria-hidden="true" />
                     </span>
                     {item}
@@ -85,42 +89,42 @@ export default function ProductPage() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
                 >
                   Request a Quote <ArrowRight size={17} aria-hidden="true" />
                 </Link>
                 <a
                   href="#collection"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#0C2745]/20 px-6 text-sm font-semibold text-[#0C2745] transition-colors hover:bg-[#F3F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
                 >
                   View collection <ArrowDown size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[620px]">
+            <div className="relative mx-auto w-full max-w-[520px] pb-4">
               <div
                 aria-hidden="true"
-                className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-[#D9F3F0]"
+                className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-[#079E96]/25"
               />
               <Link
                 to={`/products/${category.slug}/1`}
                 aria-label={`View ${category.title} product example 01 details`}
-                className="group relative block overflow-hidden rounded-3xl border border-[#E3EBF0] bg-[#F3F8FA] p-4 shadow-[0_24px_70px_rgba(16,45,79,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] sm:p-6"
+                className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-white p-3 shadow-[0_24px_60px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] sm:p-6"
               >
                 <img
                   src={featuredImage}
                   alt=""
-                  className="h-[300px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[420px]"
+                  className="h-[220px] w-full rounded-2xl object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[300px] lg:h-[320px]"
                 />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-2 text-xs font-semibold text-[#102D4F] shadow-md transition-colors group-hover:text-[#078F88]">
                   View details <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </Link>
-              <div className="absolute -bottom-4 left-5 rounded-2xl border border-[#E3EBF0] bg-white px-4 py-3 shadow-lg sm:left-8">
+              <div className="absolute bottom-0 left-5 rounded-2xl border border-[#E3EBF0] bg-white px-4 py-3 shadow-lg sm:left-8">
                 <p className="text-xs font-medium text-[#718096]">
                   Product collection
                 </p>
