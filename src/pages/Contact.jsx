@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import PageBanner from "../components/PageBanner";
 
 const fieldClassName =
   "mt-2 min-h-12 w-full rounded-xl border border-[#D8E2EA] bg-white px-4 py-3 text-[15px] text-[#102D4F] outline-none transition placeholder:text-[#8A98A8] focus:border-[#079E96] focus:ring-4 focus:ring-[#079E96]/10";
@@ -175,56 +176,49 @@ export default function Contact() {
           </motion.aside>
         )}
       </AnimatePresence>
-      <section className="relative isolate overflow-hidden bg-[#0C2745] text-white lg:bg-[#F3F8FA]">
-        <img
-          src="/images/banner.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-top lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0C2745]/90 via-[#0C2745]/65 to-transparent lg:block"
-        />
+      <PageBanner
+        decorations={
+          <>
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-28 -top-36 h-[460px] w-[460px] rounded-full border border-[#0C2745]/10"
+              animate={{ scale: [1, 1.06, 1], opacity: [0.25, 0.55, 0.25] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </>
+        }
+      >
         <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-36 h-[460px] w-[460px] rounded-full border border-[#0C2745]/10"
-          animate={{ scale: [1, 1.06, 1], opacity: [0.25, 0.55, 0.25] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
-          <motion.div
-            className="max-w-[850px]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-white">
-              <motion.span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#079E96]"
-                animate={{ scale: [1, 1.5, 1], opacity: [1, 0.55, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
-              Contact Us
-            </p>
-            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl lg:text-6xl">
-              Let&apos;s Discuss Your Next
-              <motion.span
-                className="block text-white"
-              >
-                Merchandise Requirement
-              </motion.span>
-            </h1>
-            <p className="mt-5 max-w-[720px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
-              Looking for customised corporate merchandise, promotional
-              products or business gifts? Connect with AF Creation and share
-              your requirements. Our team will review them and get back to you
-              with suitable options and a quotation.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+          className="max-w-[850px]"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-white">
+            <motion.span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#079E96]"
+              animate={{ scale: [1, 1.5, 1], opacity: [1, 0.55, 1] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            />
+            Contact Us
+          </p>
+          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl lg:text-[2.6rem] xl:text-5xl">
+            Let&apos;s Discuss Your Next
+            <motion.span
+              className="block text-white"
+            >
+              Merchandise Requirement
+            </motion.span>
+          </h1>
+          <p className="mt-5 max-w-[720px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
+            Looking for customised corporate merchandise, promotional
+            products or business gifts? Connect with AF Creation and share
+            your requirements. Our team will review them and get back to you
+            with suitable options and a quotation.
+          </p>
+        </motion.div>
+      </PageBanner>
 
       <section className="bg-[#F3F8FA]">
         <div className="contact-page-layout mx-auto grid max-w-[1280px] gap-7 px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
@@ -509,11 +503,6 @@ export default function Contact() {
           </motion.section>
         </div>
       </section>
-      <img
-        src="/images/banner.png"
-        alt="AF Creation corporate apparel, gifting and branded merchandise"
-        className="hidden"
-      />
       </main>
     </MotionConfig>
    );
