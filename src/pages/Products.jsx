@@ -18,8 +18,8 @@ export default function Products() {
           </h1>
           <p className="mt-5 max-w-[520px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
             Browse our corporate merchandise, promotional products and
-            apparel collections. Choose a category to explore product
-            examples.
+            apparel collections. Choose a category to explore our
+            products.
           </p>
           <a
             href={`#${categoryId(productCategories[0].slug)}`}
@@ -72,7 +72,7 @@ export default function Products() {
                 </p>
               </div>
               <span className="text-sm font-medium text-[#66778A]">
-                {category.images.length} product examples
+                {category.images.length} products
               </span>
             </div>
 
@@ -88,7 +88,7 @@ export default function Products() {
                   >
                     <Link
                       to={`/products/${category.slug}/${productNumber}`}
-                      aria-label={`View ${category.title} example ${reference}`}
+                      aria-label={`View ${category.title} product ${reference}`}
                       className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#079E96]"
                     >
                       <div
@@ -100,7 +100,7 @@ export default function Products() {
                       >
                         <img
                           src={image}
-                          alt={`${category.title} product example ${reference}`}
+                          alt={`${category.title} product ${reference}`}
                           loading="lazy"
                           className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
                         />

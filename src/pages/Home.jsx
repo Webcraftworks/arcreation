@@ -177,7 +177,7 @@ function ServiceImageGallery({ images, title }) {
         <img
           key={image}
           src={image}
-          alt={`${title} example ${imageIndex + 1}`}
+          alt={`${title} product ${imageIndex + 1}`}
           loading="lazy"
           aria-hidden={activeIndex !== imageIndex}
           className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
@@ -715,13 +715,13 @@ export default function Home() {
               >
                 <Link
                   to={`/products/${promotionalCategory.slug}/${productNumber}`}
-                  aria-label={`View ${promotionalCategory.title} example ${String(productNumber).padStart(2, "0")}`}
+                  aria-label={`View ${promotionalCategory.title} product ${String(productNumber).padStart(2, "0")}`}
                   className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#079E96]"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-[#F3F8FA]">
                     <img
                       src={image}
-                      alt={`${promotionalCategory.title} example ${String(productNumber).padStart(2, "0")}`}
+                      alt={`${promotionalCategory.title} product ${String(productNumber).padStart(2, "0")}`}
                       loading="lazy"
                       className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
                     />
@@ -824,7 +824,7 @@ export default function Home() {
                   <div className="aspect-[4/3] overflow-hidden bg-white">
                     <img
                       src={category.images[0]}
-                      alt={`${category.title} example`}
+                      alt={`${category.title} products`}
                       loading="lazy"
                       className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.04]"
                     />

@@ -112,7 +112,7 @@ export default function ProductPage() {
               />
               <Link
                 to={`/products/${category.slug}/1`}
-                aria-label={`View ${category.title} product example 01 details`}
+                aria-label={`View ${category.title} product 01 details`}
                 className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-white p-3 shadow-[0_24px_60px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] sm:p-6"
               >
                 <img
@@ -129,7 +129,7 @@ export default function ProductPage() {
                   Product collection
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#102D4F]">
-                  {collectionImages.length} product examples
+                  {collectionImages.length} products
                 </p>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function ProductPage() {
               </h2>
             </div>
             <p className="max-w-[440px] text-sm leading-6 text-[#66778A] sm:text-right">
-              Browse product examples and contact us to discuss your branding
+              Browse our products and contact us to discuss your branding
               and quantity requirements.
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function ProductPage() {
               >
                 <Link
                   to={`/products/${category.slug}/${index + 1}`}
-                  aria-label={`View ${category.title} example ${String(index + 1).padStart(2, "0")}`}
+                  aria-label={`View ${category.title} product ${String(index + 1).padStart(2, "0")}`}
                   className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#079E96]"
                 >
                   <div
