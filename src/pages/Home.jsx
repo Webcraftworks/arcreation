@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import productCategories from "../data/productCategories";
+import PageBanner from "../components/PageBanner";
 
 const scrollReveal = {
   initial: { opacity: 0, y: 22 },
@@ -552,66 +553,58 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <>
-      <section className="relative isolate overflow-hidden bg-[#0C2745] text-white lg:bg-[#F3F8FA]">
+      <PageBanner
+        decorations={
+          <>
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-28 top-16 h-80 w-80 rounded-full bg-[#079E96]/10 blur-3xl"
+              animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-32 bottom-0 h-64 w-64 rounded-full bg-[#62D4CC]/10 blur-3xl"
+              animate={{ scale: [1.08, 1, 1.08], opacity: [0.25, 0.5, 0.25] }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </>
+        }
+      >
         <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 top-16 h-80 w-80 rounded-full bg-[#079E96]/10 blur-3xl"
-          animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 bottom-0 h-64 w-64 rounded-full bg-[#62D4CC]/10 blur-3xl"
-          animate={{ scale: [1.08, 1, 1.08], opacity: [0.25, 0.5, 0.25] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <img
-          src="/images/banner.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-top lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0C2745]/90 via-[#0C2745]/65 to-transparent lg:block"
-        />
-        <div className="relative z-10 mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[650px] lg:grid-cols-1 lg:items-center lg:px-12 lg:py-20">
-          <motion.div
-            className="max-w-[680px]"
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl lg:text-6xl">
-              Your Brand.
-              <span className="block text-white">Our Creation.</span>
-            </h1>
-            <p className="mt-4 text-lg font-semibold text-white drop-shadow-[0_1px_6px_rgba(12,39,69,0.35)]">
-              Your Partner in Corporate Merchandise.
-            </p>
-            <p className="mt-5 max-w-[620px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
-              Corporate merchandise, promotional products and customised
-              corporate gifting solutions, sourced to meet your brand, business
-              and budget requirements.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/products"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
-              >
-                Explore Our Products <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <Link
-                to="/contact#quote-form"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
-              >
-                Request a Quote
-              </Link>
-            </div>
-          </motion.div>
-
-        </div>
-      </section>
+          className="max-w-[680px]"
+          initial={{ opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl xl:text-6xl">
+            Your Brand.
+            <span className="block text-white">Our Creation.</span>
+          </h1>
+          <p className="mt-4 text-lg font-semibold text-white drop-shadow-[0_1px_6px_rgba(12,39,69,0.35)]">
+            Your Partner in Corporate Merchandise.
+          </p>
+          <p className="mt-5 max-w-[620px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
+            Corporate merchandise, promotional products and customised
+            corporate gifting solutions, sourced to meet your brand, business
+            and budget requirements.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/products"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
+            >
+              Explore Our Products <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/contact#quote-form"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
+            >
+              Request a Quote
+            </Link>
+          </div>
+        </motion.div>
+      </PageBanner>
 
       <section
         aria-label="AF Creation at a glance"
