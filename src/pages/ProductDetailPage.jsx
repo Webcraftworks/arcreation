@@ -58,7 +58,7 @@ export default function ProductDetailPage() {
             </Link>
             <ChevronRight size={14} aria-hidden="true" />
             <span className="text-white" aria-current="page">
-              Example {reference}
+              Product {reference}
             </span>
           </nav>
 
@@ -71,7 +71,7 @@ export default function ProductDetailPage() {
               <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white p-3 shadow-[0_24px_60px_rgba(0,0,0,0.25)] sm:p-6">
                 <img
                   src={image}
-                  alt={`${category.title}, product example ${reference}`}
+                  alt={`${category.title}, product ${reference}`}
                   className={`w-full object-contain ${
                     category.imageRatio === "landscape"
                       ? "h-[240px] sm:h-[340px]"
@@ -84,7 +84,7 @@ export default function ProductDetailPage() {
                   {category.title}
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#102D4F]">
-                  Product example {reference}
+                  Product {reference}
                 </p>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function ProductDetailPage() {
                 {category.title}
               </h1>
               <p className="mt-3 text-lg font-semibold text-[#62D4CC]">
-                Product example {reference}
+                Product {reference}
               </p>
               <p className="mt-4 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
                 {category.description}
