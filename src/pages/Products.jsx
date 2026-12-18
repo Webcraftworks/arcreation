@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import productCategories from "../data/productCategories";
+import PageBanner from "../components/PageBanner";
 
 function categoryId(slug) {
   return `category-${slug}`;
@@ -9,37 +10,25 @@ function categoryId(slug) {
 export default function Products() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#F3F8FA] text-[#102D4F]">
-        <img
-          src="/images/banner.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-center md:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#079E96]/30 via-[#079E96]/18 to-[#079E96]/0 md:block"
-        />
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-16 md:flex md:min-h-[440px] md:items-center md:px-12 md:py-16 lg:min-h-[650px]">
-          <div className="max-w-[560px]">
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Explore All Products
-              <span className="block text-[#078F88]">By Category</span>
-            </h1>
-            <p className="mt-5 max-w-[520px] text-base leading-7 text-[#52647A] sm:text-lg sm:leading-8">
-              Browse our corporate merchandise, promotional products and
-              apparel collections. Choose a category to explore product
-              examples.
-            </p>
-            <a
-              href={`#${categoryId(productCategories[0].slug)}`}
-              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
-            >
-              Browse Categories <ArrowDown size={17} aria-hidden="true" />
-            </a>
-          </div>
+      <PageBanner>
+        <div className="max-w-[560px]">
+          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl xl:text-6xl">
+            Explore All Products
+            <span className="block text-[#62D4CC]">By Category</span>
+          </h1>
+          <p className="mt-5 max-w-[520px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
+            Browse our corporate merchandise, promotional products and
+            apparel collections. Choose a category to explore product
+            examples.
+          </p>
+          <a
+            href={`#${categoryId(productCategories[0].slug)}`}
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
+          >
+            Browse Categories <ArrowDown size={17} aria-hidden="true" />
+          </a>
         </div>
-      </section>
+      </PageBanner>
 
       <nav
         aria-label="Product categories"
