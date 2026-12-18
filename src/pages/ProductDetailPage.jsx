@@ -19,7 +19,7 @@ export default function ProductDetailPage() {
           Product not found
         </h1>
         <Link
-          to={category ? `/products/${category.slug}#collection` : "/about#products"}
+          to={category ? `/products/${category.slug}#collection` : "/products"}
           className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#079E96] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#087F79]"
         >
           Browse products <ArrowRight size={16} aria-hidden="true" />

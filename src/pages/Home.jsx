@@ -63,7 +63,7 @@ const services = [
   {
     title: "Corporate Merchandise",
     description:
-      "Source useful branded products for employee kits, company events and everyday business needs.",
+      "Source practical and professionally branded products for employee kits, company events and everyday business needs.",
     icon: Boxes,
     href: "/products/corporate-kits",
     linkText: "Explore corporate kits",
@@ -71,7 +71,7 @@ const services = [
   {
     title: "Promotional Products",
     description:
-      "Explore practical merchandise for campaigns, promotions and branded experiences.",
+      "Discover useful merchandise for marketing campaigns, promotional activities and brand awareness.",
     icon: Sparkles,
     href: "/products/promotional-merchandise",
     linkText: "Explore promotional products",
@@ -79,7 +79,7 @@ const services = [
   {
     title: "Branded Apparel",
     description:
-      "Browse shirts, polos, hoodies and tees for teams, uniforms and events.",
+      "Explore shirts, polo T-shirts, hoodies and T-shirts for teams, uniforms and corporate events.",
     icon: Shirt,
     href: "/products/formal-shirts",
     linkText: "Explore branded apparel",
@@ -87,10 +87,148 @@ const services = [
   {
     title: "Corporate Gifting",
     description:
-      "Plan thoughtful kits and gifts for onboarding, team milestones and business occasions.",
+      "Create thoughtful corporate gift sets for employee onboarding, team celebrations, business occasions and client appreciation.",
     icon: Gift,
     href: "/products/corporate-kits",
     linkText: "Explore gifting options",
+  },
+];
+
+const brandSolutions = [
+  {
+    title: "Branded Corporate Wear",
+    heading: "Your Brand. Your Team. Your Identity.",
+    description:
+      "We create premium corporate wear that your team loves to wear — and your customers remember.",
+    images: [
+      "/products/Our-Services/Branded-Corporate-Wear/Branded-Corporate-Wear.jpeg",
+    ],
+  },
+  {
+    title: "Custom Printing",
+    heading: "Make Your Brand Stand Out.",
+    description:
+      "Explore custom printing, embroidery and other suitable branding options for your merchandise.",
+    images: [
+      "/products/Our-Services/Custom-Printing/Custom-Printin1.jpeg",
+      "/products/Our-Services/Custom-Printing/Custom-Printin2.jpeg",
+      "/products/Our-Services/Custom-Printing/Custom-Printin3.jpeg",
+    ],
+  },
+  {
+    title: "Event Campaign Merchandise",
+    heading: "Make your campaign impossible to ignore.",
+    description:
+      "Branded merchandise that people actually keep, wear & remember.",
+    images: [
+      "/products/Our-Services/Event-Campaign-Merchandise/Event-Campaign-Merchandise.jpeg",
+    ],
+  },
+  {
+    title: "On Demand Apparel Solution",
+    heading: "Your Idea. Our Fulfilment. Your Brand Everywhere.",
+    description:
+      "From a single order to global delivery, we make your brand look big, without you holding a single piece of stock.",
+    images: [
+      "/products/Our-Services/On-DemandApparel-Solution/On-DemandApparel-Solution.jpeg",
+    ],
+  },
+];
+
+function ServiceImageGallery({ images, title }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const isCarousel = images.length > 1;
+
+  useEffect(() => {
+    if (
+      !isCarousel ||
+      isPaused ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((currentIndex) => (currentIndex + 1) % images.length);
+    }, 4000);
+
+    return () => window.clearInterval(intervalId);
+  }, [images.length, isCarousel, isPaused]);
+
+  return (
+    <div
+      className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl bg-[#F3F8FA]"
+      role={isCarousel ? "region" : undefined}
+      aria-label={isCarousel ? `${title} image carousel` : undefined}
+      aria-roledescription={isCarousel ? "carousel" : undefined}
+      aria-live="off"
+      onPointerEnter={() => setIsPaused(true)}
+      onPointerLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
+    >
+      {images.map((image, imageIndex) => (
+        <img
+          key={image}
+          src={image}
+          alt={`${title} example ${imageIndex + 1}`}
+          loading="lazy"
+          aria-hidden={activeIndex !== imageIndex}
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+            activeIndex === imageIndex ? "opacity-100" : "opacity-0"
+          } motion-reduce:transition-none`}
+        />
+      ))}
+      {isCarousel && (
+        <div className="absolute inset-x-0 bottom-0 flex justify-center gap-2 bg-gradient-to-t from-black/50 to-transparent px-3 pb-3 pt-8">
+          {images.map((image, imageIndex) => (
+            <button
+              key={image}
+              type="button"
+              aria-label={`Show ${title} image ${imageIndex + 1}`}
+              aria-pressed={activeIndex === imageIndex}
+              onClick={() => setActiveIndex(imageIndex)}
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                activeIndex === imageIndex ? "bg-white" : "bg-white/60"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const reasonsToChoose = [
+  {
+    title: "Wide Range of Merchandise",
+    description:
+      "Explore products across multiple corporate and promotional categories.",
+  },
+  {
+    title: "Custom Branding Solutions",
+    description:
+      "Discuss logo printing, embroidery and other suitable branding options.",
+  },
+  {
+    title: "Flexible Sourcing",
+    description:
+      "Access products through our supplier and manufacturing network.",
+  },
+  {
+    title: "Dedicated Coordination",
+    description:
+      "Get support throughout the enquiry and order fulfilment process.",
+  },
+  {
+    title: "Business-Focused Solutions",
+    description:
+      "Merchandise options for corporate clients, businesses and event partners.",
   },
 ];
 
@@ -98,27 +236,33 @@ const trustStats = [
   { value: "100+", label: "Happy Customers", icon: UsersRound },
   { value: "20+", label: "Corporate Clients", icon: Building2 },
   { value: "5,000+", label: "Products Delivered", icon: PackageCheck },
-  { value: "6+", label: "Product Categories", icon: Boxes },
+  { value: "8+", label: "Product Categories", icon: Boxes },
 ];
 
 const processSteps = [
   {
     number: "01",
-    title: "Share your requirement",
+    title: "Share Your Requirements",
     description:
-      "Tell us about the products, quantity, branding and timeline you have in mind.",
+      "Tell us about the products, quantities, branding preferences, budget and delivery timeline you have in mind.",
   },
   {
     number: "02",
-    title: "Explore suitable options",
+    title: "Explore the Right Options",
     description:
-      "We help identify relevant products from our merchandise categories and supply network.",
+      "We help you identify suitable products through our sourcing and supplier network.",
   },
   {
     number: "03",
-    title: "Plan your order",
+    title: "Review Your Quote",
     description:
-      "Discuss customization, quantities and delivery needs with our team before requesting a quote.",
+      "Discuss product specifications, customisation, pricing and delivery requirements before confirming your order.",
+  },
+  {
+    number: "04",
+    title: "Order Fulfilment",
+    description:
+      "Once approved, we coordinate with our supply partners to fulfil your order as per the agreed specifications and timeline.",
   },
 ];
 
@@ -126,27 +270,32 @@ const faqs = [
   {
     question: "What products can I source from AF Creation?",
     answer:
-      "Our categories include corporate kits, promotional merchandise, caps, formal shirts, hoodies, polo T-shirts and round-neck T-shirts.",
+      "We offer corporate kits, promotional merchandise, caps, bags and accessories, formal shirts, hoodies, polo T-shirts and round-neck T-shirts, along with other corporate gifting and promotional products.",
   },
   {
-    question: "Can products be customized with our company branding?",
+    question: "Can products be customised with our company branding?",
     answer:
-      "Branding options can be discussed for your chosen products. Share your logo and requirements with our team so we can talk through suitable options.",
+      "Yes. Custom branding options can be discussed based on the selected product. You can share your company logo and requirements with us to explore the right options.",
   },
   {
-    question: "How do I request a quote?",
+    question: "How can I request a quotation?",
     answer:
-      "Use the contact form and tell us which products you need, your approximate quantity, budget and preferred timeline. Our team can then review your requirements.",
+      "Use our contact form and share the product details, approximate quantity, budget and preferred delivery timeline. Our team will review your requirements and get back to you with suitable options.",
   },
   {
     question: "Do you handle bulk and corporate orders?",
     answer:
-      "We work with businesses on corporate and bulk merchandise orders. Share your quantity and product needs with us to discuss options.",
+      "Yes. We work with businesses, corporate clients and event partners on bulk merchandise and corporate gifting requirements.",
   },
   {
-    question: "How long will my order take?",
+    question: "How long does order fulfilment take?",
     answer:
-      "Timing depends on the selected products, customization and order quantity. Share your deadline with us and we can discuss the available options.",
+      "Delivery timelines depend on the selected products, order quantity, branding requirements and delivery location. We will discuss the estimated timeline before confirming your order.",
+  },
+  {
+    question: "Where does AF Creation provide its services?",
+    answer:
+      "We are initially focusing on Delhi NCR, with plans to expand our service coverage across India.",
   },
 ];
 
@@ -278,6 +427,7 @@ function CustomerReviews() {
   const showNext = () => {
     setPosition((index) => index + 1);
   };
+
   return (
     <section
       id="reviews"
@@ -389,13 +539,20 @@ function CustomerReviews() {
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
-  const featuredCategories = productCategories.slice(0, 4);
   const collectionCategories = productCategories;
+  const promotionalCategory = productCategories.find(
+    (category) => category.slug === "promotional-merchandise",
+  );
+  const promotionalServiceExamples = promotionalCategory.images
+    .map((image, index) => ({ image, productNumber: index + 1 }))
+    .filter(({ productNumber }) =>
+      promotionalCategory.homeServiceProductNumbers.includes(productNumber),
+    );
 
   return (
     <MotionConfig reducedMotion="user">
       <>
-      <section className="relative isolate overflow-hidden bg-[#F3F8FA] text-[#102D4F]">
+      <section className="relative isolate overflow-hidden bg-[#0C2745] text-white lg:bg-[#F3F8FA]">
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute -right-28 top-16 h-80 w-80 rounded-full bg-[#079E96]/10 blur-3xl"
@@ -416,115 +573,43 @@ export default function Home() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#079E96]/30 via-[#079E96]/18 to-[#079E96]/0 lg:block"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0C2745]/90 via-[#0C2745]/65 to-transparent lg:block"
         />
-        <div className="relative z-10 mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-12 lg:py-20">
+        <div className="relative z-10 mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[650px] lg:grid-cols-1 lg:items-center lg:px-12 lg:py-20">
           <motion.div
             className="max-w-[680px]"
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
-              <motion.span
-                className="h-2 w-2 rounded-full bg-[#079E96]"
-                animate={{ scale: [1, 1.35, 1], opacity: [1, 0.65, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
-              AF Creation Corporate Solutions
-            </p>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-[#102D4F] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl lg:text-6xl">
               Your Brand.
-              <span className="block text-[#078F88]">Our Creation.</span>
+              <span className="block text-white">Our Creation.</span>
             </h1>
-            <p className="mt-5 max-w-[620px] text-base leading-7 text-[#52647A] sm:text-lg sm:leading-8">
-              Corporate merchandise, promotional products and customized
-              gifting—sourced to match your brand and business requirements.
+            <p className="mt-4 text-lg font-semibold text-white drop-shadow-[0_1px_6px_rgba(12,39,69,0.35)]">
+              Your Partner in Corporate Merchandise.
+            </p>
+            <p className="mt-5 max-w-[620px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
+              Corporate merchandise, promotional products and customised
+              corporate gifting solutions, sourced to meet your brand, business
+              and budget requirements.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/about#products"
+                to="/products"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#079E96] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#087F79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
               >
-                Explore products <ArrowRight size={17} aria-hidden="true" />
+                Explore Our Products <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link
                 to="/contact#quote-form"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#0C2745]/20 bg-white/80 px-6 text-sm font-semibold text-[#0C2745] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
               >
-                Request a quote
+                Request a Quote
               </Link>
             </div>
           </motion.div>
 
-          <motion.div
-            className="relative mx-auto w-full max-w-[560px]"
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0, y: [0, -5, 0] }}
-            transition={{
-              opacity: { duration: 0.65, delay: 0.12 },
-              x: { duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
-              y: { duration: 5, delay: 0.8, repeat: Infinity, ease: "easeInOut" },
-            }}
-          >
-            <div className="rounded-3xl border border-white/80 bg-white/95 p-5 shadow-[0_24px_70px_rgba(16,45,79,0.14)] backdrop-blur-sm sm:p-7">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#078F88]">
-                    Explore
-                  </p>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#102D4F]">
-                    Popular categories
-                  </h2>
-                </div>
-                <PackageCheck
-                  size={28}
-                  className="mb-1 shrink-0 text-[#079E96]"
-                  aria-hidden="true"
-                />
-              </div>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {featuredCategories.map((category, index) => (
-                  <motion.li
-                    key={category.slug}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: 0.3 + index * 0.07,
-                    }}
-                    whileHover={{ y: -3 }}
-                  >
-                    <Link
-                      to={`/products/${category.slug}`}
-                      className="group flex min-h-[76px] items-center gap-3 rounded-2xl border border-[#E3EBF0] bg-[#F8FAFC] p-3 transition-all hover:-translate-y-0.5 hover:border-[#A9DCD7] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96]"
-                    >
-                      <img
-                        src={category.images[0]}
-                        alt=""
-                        className="h-12 w-12 shrink-0 rounded-xl bg-[#EAF3F4] object-contain p-1"
-                      />
-                      <span className="min-w-0 flex-1 text-sm font-semibold leading-5 text-[#344A63]">
-                        {category.title}
-                      </span>
-                      <ArrowRight
-                        size={15}
-                        className="shrink-0 text-[#079E96] transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-              {/* <Link
-                to="/about#products"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#078F88] transition-colors hover:text-[#0C2745]"
-              >
-                View all product categories
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link> */}
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -573,14 +658,17 @@ export default function Home() {
         <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-20 lg:px-12">
           <motion.div className="max-w-[720px]" {...scrollReveal}>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
-              Our services
+              On-Demand Merchandise Solutions
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#102D4F] sm:text-4xl">
-              Merchandise solutions for your brand
+              Your Idea. Our Sourcing. Your Brand Everywhere.
             </h2>
             <p className="mt-4 text-base leading-7 text-[#66778A] sm:text-lg">
-              From product selection to branding discussions, we help businesses
-              plan merchandise orders around their requirements.
+              From customised apparel to corporate merchandise, we help
+              businesses source products through our trusted supplier network.
+              Whether you need a small batch or a bulk order, we coordinate
+              sourcing, branding and fulfilment to meet your requirements
+              without the need for you to manage manufacturing or hold inventory.
             </p>
           </motion.div>
 
@@ -621,6 +709,84 @@ export default function Home() {
                 </motion.article>
               );
             })}
+            {promotionalServiceExamples.map(({ image, productNumber }, index) => (
+              <motion.article
+                key={productNumber}
+                className="group overflow-hidden rounded-2xl border border-[#E3EBF0] bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                {...scrollReveal}
+                transition={{
+                  ...scrollReveal.transition,
+                  delay: (services.length + index) * 0.09,
+                }}
+                whileHover={{ y: -5 }}
+              >
+                <Link
+                  to={`/products/${promotionalCategory.slug}/${productNumber}`}
+                  aria-label={`View ${promotionalCategory.title} example ${String(productNumber).padStart(2, "0")}`}
+                  className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#079E96]"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F3F8FA]">
+                    <img
+                      src={image}
+                      alt={`${promotionalCategory.title} example ${String(productNumber).padStart(2, "0")}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-[#EAF0F3] px-4 py-4">
+                    <span className="text-sm font-semibold text-[#102D4F]">
+                      {promotionalCategory.title}
+                    </span>
+                    <ArrowRight
+                      size={16}
+                      className="shrink-0 text-[#079E96] transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F3F8FA]">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-20 lg:px-12">
+          <motion.div className="mx-auto max-w-[720px] text-center" {...scrollReveal}>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
+              More ways to build your brand
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#102D4F] sm:text-4xl">
+              Solutions for Teams, Campaigns and Apparel
+            </h2>
+          </motion.div>
+          <div className="mt-9 grid items-start gap-5 md:grid-cols-2">
+            {brandSolutions.map((solution, index) => (
+              <motion.article
+                key={solution.title}
+                className="rounded-2xl border border-[#E3EBF0] bg-white p-6 shadow-sm sm:p-7"
+                {...scrollReveal}
+                transition={{
+                  ...scrollReveal.transition,
+                  delay: index * 0.09,
+                }}
+                whileHover={{ y: -4 }}
+              >
+                <ServiceImageGallery
+                  images={solution.images}
+                  title={solution.title}
+                />
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#078F88]">
+                  {solution.title}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold leading-snug text-[#102D4F]">
+                  {solution.heading}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#66778A]">
+                  {solution.description}
+                </p>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
@@ -630,14 +796,23 @@ export default function Home() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <motion.div {...scrollReveal}>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
-                Product collections
+                Explore Our Products | Product Collections
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#102D4F] sm:text-4xl">
-                Find the right fit for your brand
+                Popular Categories
               </h2>
+              <p className="mt-4 max-w-[720px] text-base leading-7 text-[#66778A]">
+                <span className="block font-semibold text-[#102D4F]">
+                  Find the Right Products for Your Brand
+                </span>
+                <span className="mt-2 block">
+                  Explore our range of corporate merchandise and customised
+                  promotional products.
+                </span>
+              </p>
             </motion.div>
           </div>
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div id="product-collections" className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {collectionCategories.map((category, index) => (
               <motion.div
                 key={category.slug}
@@ -675,6 +850,14 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link
+              to="/products"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#0C2745]/20 bg-white px-6 text-sm font-semibold text-[#0C2745] transition-colors hover:border-[#079E96] hover:text-[#078F88] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96]"
+            >
+              View All Products <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -685,10 +868,10 @@ export default function Home() {
               How it works
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#102D4F] sm:text-4xl">
-              A clear path from idea to order
+              A Simple Process from Enquiry to Delivery
             </h2>
           </motion.div>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {processSteps.map((step, index) => (
               <motion.li
                 key={step.number}
@@ -712,6 +895,43 @@ export default function Home() {
               </motion.li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="bg-[#F3F8FA]">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-20 lg:px-12">
+          <motion.div className="mx-auto max-w-[720px] text-center" {...scrollReveal}>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
+              Why Choose AF Creation?
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#102D4F] sm:text-4xl">
+              Merchandise Support for Your Business
+            </h2>
+          </motion.div>
+          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {reasonsToChoose.map((reason, index) => (
+              <motion.li
+                key={reason.title}
+                className="rounded-2xl border border-[#E3EBF0] bg-white p-5 sm:p-6"
+                {...scrollReveal}
+                transition={{
+                  ...scrollReveal.transition,
+                  delay: index * 0.07,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="block h-2.5 w-2.5 rounded-full bg-[#079E96]"
+                />
+                <h3 className="mt-4 text-lg font-semibold text-[#102D4F]">
+                  {reason.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#66778A]">
+                  {reason.description}
+                </p>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -790,20 +1010,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#0C2745] text-white">
+      <section className="bg-[#F3F8FA] px-5 py-10 sm:px-8 md:py-12 lg:px-12">
         <motion.div
-          className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between md:py-14 lg:px-12"
+          className="mx-auto flex max-w-[1200px] flex-col gap-6 rounded-3xl bg-[#0C2745] px-6 py-10 text-white shadow-[0_20px_50px_rgba(12,39,69,0.12)] sm:px-8 sm:py-12 md:flex-row md:items-center md:justify-between md:py-14 lg:px-12"
           {...scrollReveal}
         >
           <div className="max-w-[720px]">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#62D4CC]">
-              Start a conversation
+              Start a Conversation
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Let&apos;s find the right merchandise for your brand.
+              Let&apos;s Find the Right Merchandise for Your Brand.
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/75 sm:text-base">
-              Share your requirements and our team will help you explore suitable options.
+              Looking for corporate merchandise, promotional products or
+              customised gifting solutions?
+            </p>
+            <p className="mt-3 text-sm leading-6 text-white/75 sm:text-base">
+              Share your requirements, and our team will help you find the right
+              products for your brand.
             </p>
           </div>
           <Link

@@ -15,6 +15,19 @@ const productCategories = [
     images: productImages("Caps", "cap", 7, "jpg"),
   },
   {
+    slug: "bags-accessories",
+    title: "Bags & Accessories",
+    description:
+      "Branded bags and accessories for corporate teams, gifting and promotional events.",
+    imageRatio: "landscape",
+    images: productImages(
+      "Bags & Accessories/Bags-Accessories",
+      "Bags-Accessories",
+      8,
+      "jpeg",
+    ),
+  },
+  {
     slug: "corporate-kits",
     title: "Corporate Kits",
     description:
@@ -29,6 +42,7 @@ const productCategories = [
       "Branded merchandise and useful everyday products for campaigns, teams and business events.",
     imageRatio: "landscape",
     images: productImages("Cotegoery", "cotegoery", 13, "jpeg"),
+    homeServiceProductNumbers: [4, 5, 6, 7],
   },
   {
     slug: "formal-shirts",

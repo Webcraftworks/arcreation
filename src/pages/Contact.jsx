@@ -14,7 +14,7 @@ const fieldClassName =
   "mt-2 min-h-12 w-full rounded-xl border border-[#D8E2EA] bg-white px-4 py-3 text-[15px] text-[#102D4F] outline-none transition placeholder:text-[#8A98A8] focus:border-[#079E96] focus:ring-4 focus:ring-[#079E96]/10";
 
 const businessAddress =
-  "C-55, Lajpat Nagar Part 1, Birbal Road, New Delhi 110024";
+  "8289, 2nd floor, New Anaj Mandi, Rani Jhansi Road, Near Filmistan Cinema, Delhi-110006";
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}`;
 const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(businessAddress)}&output=embed&z=16`;
 
@@ -175,7 +175,7 @@ export default function Contact() {
           </motion.aside>
         )}
       </AnimatePresence>
-      <section className="relative isolate overflow-hidden bg-[#F3F8FA] text-[#102D4F] lg:min-h-[695px]">
+      <section className="relative isolate overflow-hidden bg-[#0C2745] text-white lg:bg-[#F3F8FA]">
         <img
           src="/images/banner.png"
           alt=""
@@ -184,7 +184,7 @@ export default function Contact() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#079E96]/30 via-[#079E96]/18 to-[#079E96]/0 lg:block"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0C2745]/90 via-[#0C2745]/65 to-transparent lg:block"
         />
         <motion.div
           aria-hidden="true"
@@ -192,14 +192,14 @@ export default function Contact() {
           animate={{ scale: [1, 1.06, 1], opacity: [0.25, 0.55, 0.25] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[695px] lg:px-12 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
           <motion.div
             className="max-w-[850px]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#078F88]">
+            <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-white">
               <motion.span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[#079E96]"
@@ -208,21 +208,19 @@ export default function Contact() {
               />
               Contact Us
             </p>
-            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-[#102D4F] sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(12,39,69,0.35)] sm:text-5xl lg:text-6xl">
               Let&apos;s Discuss Your Next
               <motion.span
-                className="block text-[#078F88]"
-                animate={{ color: ["#078F88", "#62D4CC", "#078F88"] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                className="block text-white"
               >
                 Merchandise Requirement
               </motion.span>
             </h1>
-            <p className="mt-5 max-w-[720px] text-base leading-7 text-[#52647A] sm:text-lg sm:leading-8">
-              Looking for customized corporate merchandise, promotional
+            <p className="mt-5 max-w-[720px] text-base leading-7 text-white/90 drop-shadow-[0_1px_5px_rgba(12,39,69,0.35)] sm:text-lg sm:leading-8">
+              Looking for customised corporate merchandise, promotional
               products or business gifts? Connect with AF Creation and share
-              your requirements. We will get back to you with suitable options
-              and a quotation.
+              your requirements. Our team will review them and get back to you
+              with suitable options and a quotation.
             </p>
           </motion.div>
         </div>
@@ -262,8 +260,8 @@ export default function Contact() {
               Your Partner in Corporate Merchandise.
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-white/75">
-              Share what you need, and we&apos;ll help you explore suitable
-              products, customization and sourcing options.
+              Share your requirements, and our team will help you find the
+              right products for your brand.
             </p>
 
             <div className="mt-7 space-y-5">
@@ -288,7 +286,7 @@ export default function Contact() {
                 </span>
                 <div className="min-w-0 pt-0.5">
                   <p className="text-sm font-semibold text-white/65">
-                    Phone / WhatsApp
+                    Call or WhatsApp
                   </p>
                   <div className="mt-1 text-[15px] font-medium leading-6 text-white">
                     {phoneNumbers.map((number, index) => (
@@ -514,7 +512,7 @@ export default function Contact() {
       <img
         src="/images/banner.png"
         alt="AF Creation corporate apparel, gifting and branded merchandise"
-        className="block h-auto w-full lg:hidden"
+        className="hidden"
       />
       </main>
     </MotionConfig>

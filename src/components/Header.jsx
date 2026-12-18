@@ -12,8 +12,7 @@ export default function Header() {
 
   const isHomeActive = pathname === "/";
   const isProductsActive =
-    pathname.startsWith("/products") ||
-    (pathname === "/about" && hash === "#products");
+    pathname.startsWith("/products");
   const isWhyActive = pathname === "/about" && hash === "#why-us";
   const isAboutActive =
     pathname === "/about" && !isProductsActive && !isWhyActive;
@@ -113,14 +112,6 @@ export default function Header() {
             Why AF Creation
           </Link>
 
-          <Link
-            to="/contact"
-            className={navClass(isContactActive)}
-            aria-current={isContactActive ? "page" : undefined}
-          >
-            Contact
-          </Link>
-
           {/* QUOTE BUTTON */}
           <Link
             to="/contact"
@@ -214,15 +205,6 @@ export default function Header() {
               aria-current={isWhyActive ? "page" : undefined}
             >
               Why AF Creation
-            </Link>
-
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className={mobileNavClass(isContactActive)}
-              aria-current={isContactActive ? "page" : undefined}
-            >
-              Contact
             </Link>
 
             <Link

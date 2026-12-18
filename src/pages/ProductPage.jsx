@@ -16,7 +16,7 @@ export default function ProductPage() {
           Product category not found
         </h1>
         <Link
-          to="/about#products"
+          to="/products"
           className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#079E96] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#087F79]"
         >
           Browse product categories <ArrowRight size={16} aria-hidden="true" />
@@ -25,6 +25,12 @@ export default function ProductPage() {
     );
   }
 
+  const collectionImages = category.images
+    .map((image, index) => ({ image, index }))
+    .filter(
+      ({ index }) =>
+        !category.homeServiceProductNumbers?.includes(index + 1),
+    );
   const featuredImage = category.images[0];
 
   return (
@@ -44,7 +50,7 @@ export default function ProductPage() {
             </Link>
             <ChevronRight size={14} aria-hidden="true" />
             <Link
-              to="/about#products"
+              to="/products"
               className="transition-colors hover:text-[#078F88]"
             >
               Products
@@ -119,7 +125,7 @@ export default function ProductPage() {
                   Product collection
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#102D4F]">
-                  {category.images.length} product examples
+                  {collectionImages.length} product examples
                 </p>
               </div>
             </div>
@@ -152,7 +158,7 @@ export default function ProductPage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {category.images.map((image, index) => (
+            {collectionImages.map(({ image, index }) => (
               <figure
                 key={image}
                 className="group overflow-hidden rounded-2xl border border-[#E3EBF0] bg-white shadow-sm transition-shadow hover:shadow-lg"

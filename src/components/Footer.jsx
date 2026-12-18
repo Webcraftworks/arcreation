@@ -1,5 +1,4 @@
 import {
-  ArrowUpRight,
   Mail,
   MapPin,
   MessageCircle,
@@ -8,14 +7,13 @@ import productCategories from "../data/productCategories";
 
 const socialLinks = [
   { label: "WhatsApp", href: "https://wa.me/919654967304" },
-  { label: "Instagram" },
-  { label: "Facebook" },
-  { label: "YouTube" },
+  // { label: "Instagram" },
+  // { label: "Facebook" },
+  // { label: "YouTube" },
 ];
 
 const whatsAppNumbers = [
   { label: "+91 96549 67304", href: "https://wa.me/919654967304" },
-  { label: "+91 82853 33639", href: "https://wa.me/918285333639" },
 ];
 
 const pages = [
@@ -88,14 +86,14 @@ export default function Footer() {
           <div>
             <div className="max-w-[280px] overflow-hidden rounded-lg bg-[#06132E] shadow-sm">
               <img
-                src="/images/footer-logo.png"
+                src="/images/footer-logo.png?v=20261211"
                 alt="AF Creation Corporate Solutions"
                 className="block h-auto w-full object-contain"
               />
             </div>
             <p className="mt-4 max-w-[290px] text-[15px] font-medium leading-6 text-white/80">
-              Your partner for thoughtful corporate merchandise and branded
-              experiences.
+              Your partner for thoughtfully sourced corporate merchandise,
+              promotional products and customised gifting solutions.
             </p>
           </div>
 
@@ -140,13 +138,17 @@ export default function Footer() {
               Visit Us
             </h2>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=C-55%2C%20Lajpat%20Nagar%20Part%201%2C%20Birbal%20Road%2C%20New%20Delhi%20110024"
+              href="https://www.google.com/maps/search/?api=1&query=8289%2C%202nd%20floor%2C%20New%20Anaj%20Mandi%2C%20Rani%20Jhansi%20Road%2C%20Near%20Filmistan%20Cinema%2C%20Delhi-110006"
               target="_blank"
               rel="noreferrer"
               className="mt-3 flex items-start gap-2.5 text-[15px] font-medium leading-6 text-white/80 transition-colors hover:text-[#56D1C8]"
             >
               <MapPin size={16} className="mt-1 shrink-0" aria-hidden="true" />
-              <span>C-55, Lajpat Nagar Part 1, Birbal Road, New Delhi 110024</span>
+              <span>
+                8289, 2nd floor, New Anaj Mandi, Rani Jhansi Road,
+                <br />
+                Near Filmistan Cinema, Delhi-110006
+              </span>
             </a>
             <div className="mt-4 space-y-2.5 text-sm font-medium text-white/80">
               <a
@@ -159,7 +161,7 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MessageCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p>Phone / WhatsApp:</p>
+                  <p>Call or WhatsApp:</p>
                   <p className="mt-1 leading-6">
                     {whatsAppNumbers.map((number, index) => (
                       <span key={number.href}>
@@ -178,12 +180,6 @@ export default function Footer() {
                 </div>
               </div>
             </div>
-            <a
-              href="/contact"
-              className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-[#56D1C8] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#079E96] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2745]"
-            >
-              Get in touch <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
             <p className="mt-5 text-sm font-semibold text-white/80">Follow us</p>
             <div
               className="mt-2 flex items-center gap-2"
@@ -234,7 +230,7 @@ export default function Footer() {
       <div className="bg-[#071B33]">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-4 text-xs font-medium text-white/80 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <p>© {currentYear} AF Creation Corporate Solutions. All rights reserved.</p>
-          <p>Corporate merchandise, made personal.</p>
+          <p>Corporate Merchandise, Made Personal.</p>
         </div>
       </div>
     </footer>
